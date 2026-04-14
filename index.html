@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHSU Employee Health Fair 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #E8601C;
+    --navy:   #1B2A4A;
+    --cream:  #FAF7F2;
+    --light-border: #E2D9CC;
+    --shadow: 0 4px 32px rgba(27,42,74,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    min-height: 100vh;
+  }
+
+  /* ── Top bar ── */
+  .top-bar {
+    background: var(--navy);
+    padding: 10px 24px;
+    text-align: center;
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.65);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    background: var(--navy);
+    padding: 52px 24px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(232,96,28,0.18) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero-logo {
+    width: 70px; height: 70px;
+    background: rgba(255,255,255,0.08);
+    border: 2px solid rgba(232,96,28,0.5);
+    border-radius: 16px;
+    display: inline-flex;
+    align-items: center; justify-content: center;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 10px;
+  }
+
+  .hero h1 span { color: var(--orange); }
+
+  .hero p {
+    color: rgba(255,255,255,0.65);
+    font-size: 1rem;
+    max-width: 480px;
+    margin: 0 auto 6px;
+    line-height: 1.6;
+  }
+
+  .hero .dept {
+    display: inline-block;
+    margin-top: 14px;
+    background: rgba(232,96,28,0.15);
+    border: 1px solid rgba(232,96,28,0.35);
+    color: var(--orange);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    padding: 5px 14px;
+    border-radius: 99px;
+  }
+
+  /* ── Main content ── */
+  .content {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 44px 20px 60px;
+  }
+
+  .section-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--orange);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--light-border);
+  }
+
+  /* ── Tool cards ── */
+  .tool-card {
+    background: #fff;
+    border: 1px solid var(--light-border);
+    border-radius: 18px;
+    padding: 28px 30px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tool-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 5px;
+    background: var(--orange);
+    border-radius: 18px 0 0 18px;
+    transition: width 0.2s;
+  }
+
+  .tool-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 40px rgba(27,42,74,0.16);
+    border-color: var(--orange);
+  }
+
+  .tool-card:hover::before { width: 7px; }
+
+  .card-inner {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .card-icon {
+    flex-shrink: 0;
+    width: 56px; height: 56px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .card-icon.hgs   { background: #EEF2FF; }
+  .card-icon.sleep { background: #FFF7ED; }
+
+  .card-icon svg { width: 32px; height: 32px; }
+
+  .card-body { flex: 1; }
+
+  .card-tag {
+    display: inline-block;
+    font-size: 0.7rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.07em;
+    padding: 2px 9px; border-radius: 99px;
+    margin-bottom: 7px;
+  }
+
+  .tag-hgs   { background: #E8F4FD; color: #1565C0; }
+  .tag-sleep { background: #FFF3E0; color: #E65100; }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+    line-height: 1.2;
+  }
+
+  .card-desc {
+    font-size: 0.88rem;
+    color: #666;
+    line-height: 1.55;
+    margin-bottom: 14px;
+  }
+
+  .card-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .pill {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 99px;
+    background: var(--cream);
+    border: 1px solid var(--light-border);
+    color: #555;
+  }
+
+  .card-arrow {
+    flex-shrink: 0;
+    width: 36px; height: 36px;
+    background: var(--navy);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff;
+    font-size: 1.1rem;
+    margin-top: 8px;
+    transition: background 0.2s;
+  }
+
+  .tool-card:hover .card-arrow { background: var(--orange); }
+
+  /* ── Info strip ── */
+  .info-strip {
+    background: #fff;
+    border: 1px solid var(--light-border);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+  }
+
+  .info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: #555;
+    line-height: 1.45;
+  }
+
+  .info-icon {
+    flex-shrink: 0;
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+    margin-top: 1px;
+  }
+
+  .info-item strong { color: var(--navy); display: block; font-size: 0.82rem; }
+
+  /* ── Footer ── */
+  footer {
+    text-align: center;
+    padding: 24px 20px 40px;
+    font-size: 0.78rem;
+    color: #aaa;
+    line-height: 1.7;
+    border-top: 1px solid var(--light-border);
+  }
+
+  footer a { color: var(--orange); text-decoration: none; }
+
+  /* ── Mobile tweaks ── */
+  @media (max-width: 520px) {
+    .card-arrow { display: none; }
+    .card-inner { flex-wrap: wrap; }
+    .hero { padding: 36px 20px 32px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  Sam Houston State University &nbsp;·&nbsp; College of Health Sciences &nbsp;·&nbsp; April 2026
+</div>
+
+<div class="hero">
+  <div class="hero-logo">
+    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M20 6C12.268 6 6 12.268 6 20s6.268 14 14 14 14-6.268 14-14S27.732 6 20 6z" stroke="#E8601C" stroke-width="2"/>
+      <path d="M14 26c0 0 0-8 4-10 4-2 6 2 6 2s-2-6 2-7" stroke="white" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="20" cy="28" r="2.5" fill="#E8601C"/>
+      <line x1="20" y1="25.5" x2="20" y2="21" stroke="white" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <h1>SHSU Employee<br><span>Health Fair 2026</span></h1>
+  <p>Complete your health screening assessments below. Each tool takes just a few minutes and generates a personalized results report.</p>
+  <span class="dept">Department of Kinesiology &nbsp;·&nbsp; College of Health Sciences</span>
+</div>
+
+<div class="content">
+
+  <div class="section-label">Health Screening Tools</div>
+
+  <!-- HGS Card -->
+  <a class="tool-card" href="https://mariomunozrosario.github.io/health-fair-2026_2/SHSU_HGS_Assessment_Tool.html">
+    <div class="card-inner">
+      <div class="card-icon hgs">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="18" width="6" height="10" rx="2" fill="#3730A3" opacity="0.7"/>
+          <rect x="12" y="12" width="6" height="16" rx="2" fill="#3730A3" opacity="0.85"/>
+          <rect x="20" y="6" width="6" height="22" rx="2" fill="#3730A3"/>
+          <path d="M5 16 L13 10 L21 4" stroke="#E8601C" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <span class="card-tag tag-hgs">Strength Assessment</span>
+        <div class="card-title">Hand Grip Strength Assessment</div>
+        <div class="card-desc">
+          Measure your grip strength and compare against international health guidelines.
+          Identifies risk for cardiovascular disease, diabetes, sarcopenia, and functional decline.
+        </div>
+        <div class="card-pills">
+          <span class="pill">⏱ ~5 minutes</span>
+          <span class="pill">Jamar Dynamometer</span>
+          <span class="pill">EWGSOP2 · FNIH · AWGS</span>
+          <span class="pill">Printable PDF report</span>
+        </div>
+      </div>
+      <div class="card-arrow">&#8594;</div>
+    </div>
+  </a>
+
+  <!-- Sleep Card -->
+  <a class="tool-card" href="https://mariomunozrosario.github.io/health-fair-2026_2/SHSU_Sleep_Recovery_Assessment.html">
+    <div class="card-inner">
+      <div class="card-icon sleep">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22 16C22 19.866 18.866 23 15 23C11.134 23 8 19.866 8 16C8 12.134 11.134 9 15 9C13.8 10.2 13 12.5 13.4 15C13.8 17.5 15.5 19.5 17.5 20.3C19.5 21.1 21.2 20 22 18.5C22 17.7 22 16.8 22 16Z" fill="#E65100" opacity="0.8"/>
+          <circle cx="25" cy="9" r="1.8" fill="white" opacity="0.7"/>
+          <circle cx="28" cy="14" r="1.2" fill="white" opacity="0.5"/>
+          <circle cx="26" cy="5" r="1" fill="white" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <span class="card-tag tag-sleep">Sleep Screening</span>
+        <div class="card-title">Sleep &amp; Recovery Quality Assessment</div>
+        <div class="card-desc">
+          Three validated screeners in one guided tool. Evaluates overall sleep quality,
+          daytime sleepiness, and risk for obstructive sleep apnea with personalized recommendations.
+        </div>
+        <div class="card-pills">
+          <span class="pill">⏱ ~8 minutes</span>
+          <span class="pill">PSQI</span>
+          <span class="pill">Epworth Scale</span>
+          <span class="pill">STOP-BANG</span>
+          <span class="pill">Printable PDF report</span>
+        </div>
+      </div>
+      <div class="card-arrow">&#8594;</div>
+    </div>
+  </a>
+
+  <!-- Info strip -->
+  <div class="info-strip">
+    <div class="info-item">
+      <div class="info-icon">🔒</div>
+      <div><strong>Private &amp; Confidential</strong>Your responses are not stored or shared. Results exist only in your browser session.</div>
+    </div>
+    <div class="info-item">
+      <div class="info-icon">📄</div>
+      <div><strong>Take Your Results Home</strong>Each tool generates a printable PDF report you can save or share with your doctor.</div>
+    </div>
+    <div class="info-item">
+      <div class="info-icon">❓</div>
+      <div><strong>Questions?</strong>Visit the Kinesiology booth or contact the Department of Kinesiology, College of Health Sciences.</div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  SHSU Employee Health Fair 2026 &nbsp;·&nbsp; Department of Kinesiology, College of Health Sciences<br>
+  Sam Houston State University &nbsp;·&nbsp; Huntsville, Texas<br>
+  <br>
+  Assessments are screening tools for educational purposes only and do not constitute medical advice.<br>
+  <a href="https://www.shsu.edu">shsu.edu</a>
+</footer>
+
+</body>
+</html>
